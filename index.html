@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>語沫之森｜徵才招募</title>
+  <meta name="description" content="語沫之森徵才中，主力招募字聊、陪聊女生夥伴。彈性排班、線上接單、立即加入。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --bg-soft: rgba(255, 250, 245, 0.72);
+      --ink: #1f1d1a;
+      --muted: #5f574d;
+      --forest: #1f4d3b;
+      --forest-deep: #15392b;
+      --gold: #d4a55d;
+      --gold-soft: rgba(212, 165, 93, 0.16);
+      --line: rgba(31, 29, 26, 0.1);
+      --card: rgba(255, 255, 255, 0.72);
+      --shadow: 0 24px 60px rgba(31, 29, 26, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(212, 165, 93, 0.24), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(31, 77, 59, 0.16), transparent 24%),
+        ar-gradient(180deg, #fbf7f2 0%, var(--bg) 48%, #efe6db 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-shell::before,
+    .page-shell::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.7;
+    }
+
+    .page-shell::before {
+      width: 260px;
+      height: 260px;
+      top: 8%;
+      right: -80px;
+      background: rgba(212, 165, 93, 0.2);
+    }
+
+    .page-shell::after {
+      width: 320px;
+      height: 320px;
+      bottom: 10%;
+      left: -110px;
+      background: rgba(31, 77, 59, 0.16);
+    }
+
+    .wrap {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      padding: 20px 0 10px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: rgba(255, 250, 245, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(31, 29, 26, 0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: ar-gradient(145deg, var(--forest), #2f6f56);
+      color: #fff8ef;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--forest);
+    }
+
+    .cta,
+    .cta-ghost {
+      display: in-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .cta {
+      background: ar-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+      color: #fff;
+      box-shadow: 0 16px 30px rgba(21, 57, 43, 0.22);
+    }
+
+    .cta:hover,
+    .cta-ghost:hover {
+      transform: translateY(-2px);
+    }
+
+    .cta-ghost {
+      color: var(--forest);
+      border: 1px solid rgba(31, 77, 59, 0.18);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero {
+      padding: 28px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .section-card,
+    .qa-item,
+    .footer-panel {
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      border-radius: 36px;
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -80px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(212,165,93,0.28), transparent 70%);
+    }
+
+    .eyebrow {
+      display: in-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(212, 165, 93, 0.14);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      -height: 0.96;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(48px, 9vw, 92px);
+      max-width: 9ch;
+    }
+
+    .hero-copy p {
+      margin: 24px 0 0;
+      font-size: 17px;
+      -height: 1.85;
+      color: var(--muted);
+      max-width: 36rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .hero-notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .note-pill {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(31, 29, 26, 0.06);
+    }
+
+    .note-pill strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--forest);
+    }
+
+    .note-pill span {
+      font-size: 13px;
+      color: var(--muted);
+      -height: 1.6;
+    }
+
+    .hero-card {
+      border-radius: 32px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 100%;
+      background:
+        ar-gradient(180deg, rgba(31, 77, 59, 0.96), rgba(21, 57, 43, 0.98)),
+        var(--forest);
+      color: #f8f5ef;
+    }
+
+    .hero-card .card-label {
+      color: rgba(255, 248, 239, 0.72);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-card h2 {
+      font-size: clamp(34px, 6vw, 56px);
+      -height: 1;
+      margin-top: 12px;
+    }
+
+    .hero-card p {
+      margin: 16px 0 0;
+      color: rgba(255, 248, 239, 0.82);
+      -height: 1.8;
+    }
+
+    .job-points {
+      display: grid;
+      gap: 12px;
+    }
+
+    .job-point {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+    }
+
+    .job-point .icon {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(212, 165, 93, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .job-point strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .job-point span {
+      color: rgba(255, 248, 239, 0.78);
+      -height: 1.7;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 24px 0 56px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading p {
+      margin: 10px 0 0;
+      max-width: 38rem;
+      color: var(--muted);
+      -height: 1.8;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(34px, 6vw, 60px);
+    }
+
+    .badge- {
+      font-size: 13px;
+      color: var(--forest);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .feature-grid,
+    .fit-grid,
+    .faq-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .fit-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .faq-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-card {
+      border-radius: 26px;
+      padding: 26px;
+      position: relative;
+    }
+
+    .section-card .card-no {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--gold);
+      font-size: 34px;
+      margin-bottom: 18px;
+    }
+
+    .section-card h3 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .section-card p,
+    .section-card li,
+    .qa-item p {
+      margin: 0;
+      color: var(--muted);
+      -height: 1.85;
+      font-size: 15px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+    }
+
+    .process-panel {
+      border-radius: 30px;
+      padding: 30px;
+      background: ar-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      border: 1px solid rgba(31, 29, 26, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .process-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(31, 29, 26, 0.07);
+    }
+
+    .process-step strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+      color: var(--forest-deep);
+    }
+
+    .step-no {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: ar-gradient(145deg, rgba(212,165,93,0.22), rgba(31,77,59,0.14));
+      color: var(--forest);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .list-clean {
+      padding-left: 18px;
+      margin: 14px 0 0;
+    }
+
+    .list-clean li + li {
+      margin-top: 10px;
+    }
+
+    .cta-panel {
+      border-radius: 34px;
+      padding: 34px;
+      background: ar-gradient(120deg, rgba(21,57,43,0.98), rgba(42,94,72,0.92));
+      color: #f8f5ef;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .cta-panel p {
+      margin: 16px 0 0;
+      color: rgba(255, 248, 239, 0.78);
+      -height: 1.8;
+      max-width: 32rem;
+    }
+
+    .cta-panel h2 {
+      font-size: clamp(34px, 5vw, 58px);
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 14px;
+      justify-items: start;
+    }
+
+    .cta-stack .cta {
+      min-width: 220px;
+      background: ar-gradient(135deg, #e2b36b 0%, #c5914a 100%);
+      color: #1c1712;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .cta-hint {
+      font-size: 14px;
+      color: rgba(255, 248, 239, 0.72);
+    }
+
+    .qa-item {
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .qa-item h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      padding: 18px 0 44px;
+    }
+
+    .footer-panel {
+      border-radius: 28px;
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted);
+    }
+
+    .footer-panel strong {
+      color: var(--ink);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: rise 700ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 100ms; }
+    .delay-2 { animation-delay: 180ms; }
+    .delay-3 { animation-delay: 260ms; }
+    .delay-4 { animation-delay: 340ms; }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .process,
+      .cta-panel,
+      .feature-grid,
+      .fit-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .section-card,
+      .process-panel,
+      .cta-panel,
+      .qa-item,
+      .footer-panel {
+        border-radius: 24px;
+      }
+
+      .hero-copy {
+        padding: 32px 24px;
+      }
+
+      .hero-notes {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner,
+      .footer-panel,
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+      }
+
+      .topbar-inner {
+        border-radius: 24px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .cta,
+      .cta-ghost {
+        width: 100%;
+      }
+
+      .process-step {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar wrap">
+      <div class="topbar-inner reveal">
+        <div class="brand">
+          <div class="brand-mark">語</div>
+          <div>語沫之森</div>
+        </div>
+        <nav class="nav-links" aria-label="主要導覽">
+          <a href="#features">工作亮點</a>
+          <a href="#fit">適合對象</a>
+          <a href="#process">加入流程</a>
+          <a href="#faq">常見問題</a>
+          <a class="cta" href="https://lihi1.me/k88FA" target="_blank" rel="noopener noreferrer">加入  詢問</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-grid">
+          <div class="hero-copy reveal delay-1">
+            <span class="eyebrow">Forest Chat Recruit</span>
+            <h1>把溫柔對話，變成妳的彈性收入。</h1>
+            <p>
+              語沫之森正在招募喜歡聊天、反應自然、願意穩定陪伴互動的女生夥伴。
+              以字聊、陪聊為主，線上接單、彈性安排時段，讓妳在保有生活步調的同時，也能建立自己的收入節奏。
+            </p>
+            <div class="hero-actions">
+              <a class="cta" href="https://lihi1.me/k88FA" target="_blank" rel="noopener noreferrer">立即加入 </a>
+              <a class="cta-ghost" href="#process">先看加入流程</a>
+            </div>
+            <div class="hero-notes" aria-label="工作重點">
+              <div class="note-pill">
+                <strong>主力字聊</strong>
+                <span>以文字互動為主，適合喜歡聊天、節奏穩定的妳。</span>
+              </div>
+              <div class="note-pill">
+                <strong>彈性排程</strong>
+                <span>可依個人作息安排上線時段，兼顧生活與工作。</span>
+              </div>
+              <div class="note-pill">
+                <strong>遠端進行</strong>
+                <span>線上接洽與互動，不受地點拘束，更好規劃時間。</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card reveal delay-2" aria-label="職缺概要">
+            <div>
+              <div class="card-label">正在招募</div>
+              <h2>陪聊天女生夥伴</h2>
+              <p>希望找到願意用真誠、耐心與聊天魅力，陪伴每一段對話的妳。</p>
+            </div>
+            <div class="job-points">
+              <div class="job-point">
+                <div class="icon">01</div>
+                <div>
+                  <strong>互動自然</strong>
+                  <span>擅長延續話題，讓對方感受到被理解與被接住。</span>
+                </div>
+              </div>
+              <div class="job-point">
+                <div class="icon">02</div>
+                <div>
+                  <strong>配合度高</strong>
+                  <span>能依安排維持基本穩定度，讓互動品質更成熟。</span>
+                </div>
+              </div>
+              <div class="job-point">
+                <div class="icon">03</div>
+                <div>
+                  <strong>重視氛圍感</strong>
+                  <span>懂得用細節、語氣與節奏，建立舒服的聊天體驗。</span>
+                </div>
+              </div>
+            </div>
+            <a class="cta" href="https://lihi1.me/k88FA" target="_blank" rel="noopener noreferrer">現在就私訊 LINE</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section wrap" id="features">
+        <div class="section-heading reveal">
+          <div>
+            <div class="badge-line">Why Join Us</div>
+            <h2>這份工作，適合想把聊天優勢放大的妳。</h2>
+          </div>
+          <p>單頁聚焦招募，從工作內容、合作方式到加入節奏都清楚呈現，讓想加入的人可以快速理解並立刻行動。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="section-card reveal delay-1">
+            <div class="card-no">01</div>
+            <h3>以字聊為主</h3>
+            <p>工作核心是文字互動與陪聊，不需要複雜流程，重點在對話感受與持續互動能力。</p>
+          </article>
+          <article class="section-card reveal delay-2">
+            <div class="card-no">02</div>
+            <h3>彈性安排時段</h3>
+            <p>可依妳的作息做時間規劃，適合想兼職、想保有時間自主度的合作方式。</p>
+          </article>
+          <article class="section-card reveal delay-3">
+            <div class="card-no">03</div>
+            <h3>線上接洽互動</h3>
+            <p>主要透過線上進行溝通與合作，不受固定場域限制，節奏更輕巧也更有效率。</p>
+          </article>
+          <article class="section-card reveal delay-4">
+            <div class="card-no">04</div>
+            <h3>重視聊天魅力</h3>
+            <p>比起制式話術，我們更看重妳的語感、親和力與讓人想繼續聊下去的吸引力。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="fit">
+        <div class="section-heading reveal">
+          <div>
+            <div class="badge-line">Best Fit</div>
+            <h2>如果妳有這些特質，會更快上手。</h2>
+          </div>
+          <p>我們偏好能自然回應、理解聊天情緒，並且願意穩定配合互動節奏的女生夥伴。</p>
+        </div>
+        <div class="fit-grid">
+          <article class="section-card reveal delay-1">
+            <h3>會聊天</h3>
+            <p>知道怎麼開場、延續話題，也懂得在適當時候關心、接住與引導。</p>
+          </article>
+          <article class="section-card reveal delay-2">
+            <h3>有耐心</h3>
+            <p>能維持穩定回覆節奏，願意用細節建立互動溫度，而不是只求快速結束對話。</p>
+          </article>
+          <article class="section-card reveal delay-3">
+            <h3>有生活感</h3>
+            <p>真實自然的分享與互動最有魅力，懂得讓聊天像被森林包圍一樣舒服放鬆。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="process">
+        <div class="process">
+          <div class="process-panel reveal">
+            <div class="badge-line">Join Process</div>
+            <h2>加入語沫之森，流程很簡單。</h2>
+            <p>如果妳看完覺得合適，直接透過 LINE 聯絡即可，後續會依照實際情況說明合作方式與安排。</p>
+            <div class="process-list">
+              <div class="process-step">
+                <div class="step-no">1</div>
+                <div>
+                  <strong>加入 LINE</strong>
+                  <p>先點擊頁面按鈕加入聯絡，快速開啟第一步。</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-no">2</div>
+                <div>
+                  <strong>簡單自我介紹</strong>
+                  <p>提供基本情況與可配合時段，讓我們更快了解妳。</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-no">3</div>
+                <div>
+                  <strong>確認合作細節</strong>
+                  <p>進一步說明互動方式、節奏與後續安排，再決定是否加入。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="process-panel reveal delay-2">
+            <div class="badge-line">What To Prepare</div>
+            <h2>先準備好這些，聯繫會更有效率。</h2>
+            <ul class="list-clean">
+              <li>簡單自我介紹與年齡區間</li>
+              <li>平常可配合的上線時段</li>
+              <li>擅長的聊天風格，例如溫柔、活潑、慢聊、會接話</li>
+              <li>是否有相關聊天或線上互動經驗</li>
+            </ul>
+            <div class="hero-actions" style="margin-top: 28px;">
+              <a class="cta" href="https://lihi1.me/k88FA" target="_blank" rel="noopener noreferrer">看完直接加入 LINE</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="cta-panel reveal">
+          <div>
+            <div class="badge-line" style="color: rgba(255,248,239,0.72);">Ready To Start</div>
+            <h2>喜歡聊天的妳，現在就來聊聊看。</h2>
+            <p>如果妳想找一份更有彈性、以陪伴互動為主的合作機會，語沫之森正在等妳。按下按鈕，讓我們從第一句對話開始。</p>
+          </div>
+          <div class="cta-stack">
+            <a class="cta" href="https://lihi1.me/k88FA" target="_blank" rel="noopener noreferrer">立即加入 LINE</a>
+            <span class="cta-hint">所有聯絡入口皆導向同一個 LINE 跳轉頁。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="faq">
+        <div class="section-heading reveal">
+          <div>
+            <div class="badge-line">FAQ</div>
+            <h2>妳可能會先想知道。</h2>
+          </div>
+          <p>若還有其他想了解的細節，最直接的方式就是透過 LINE 詢問。</p>
+        </div>
+        <div class="faq-grid">
+          <article class="qa-item reveal delay-1">
+            <h3>工作內容是什麼？</h3>
+            <p>以字聊、陪聊互動為核心，重點在自然聊天、維持良好氛圍與穩定互動感受。</p>
+          </article>
+          <article class="qa-item reveal delay-2">
+            <h3>一定要固定地點嗎？</h3>
+            <p>主要為線上進行，地點彈性高，重點在回覆品質與配合度。</p>
+          </article>
+          <article class="qa-item reveal delay-3">
+            <h3>適合兼職嗎？</h3>
+            <p>適合希望保有時間自主度、想依自身作息安排合作節奏的人。</p>
+          </article>
+          <article class="qa-item reveal delay-4">
+            <h3>怎麼開始應徵？</h3>
+            <p>直接點擊頁面中的 LINE 按鈕聯繫即可，後續會再說明合作流程與細節。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <div class="footer-panel reveal">
+        <div>
+          <strong>語沫之森</strong><br />
+          徵求喜歡聊天、擅長字聊與陪聊的女生夥伴。
+        </div>
+        <a class="cta" href="https://lihi1.me/k88FA" target="_blank" rel="noopener noreferrer">加入 LINE 詢問</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
